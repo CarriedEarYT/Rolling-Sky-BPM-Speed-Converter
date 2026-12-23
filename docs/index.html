@@ -44,21 +44,24 @@
     function convertRpsToRs(rps) {
       return (16 / 85) * rps - 15 / 17;
     }
-    function format3(value) {
-      return value.toFixed(3);
+    function round3(value) {
+      return Number(value.toFixed(
     }
+
     bpmToRsInput.addEventListener('input', () => {
       const val = parseFloat(bpmToRsInput.value);
-      bpmToRsOutput.textContent = isNaN(val) ? '0' : convertBpmToRs(val);
+      bpmToRsOutput.textContent = isNaN(val) ? '0' : round3(convertBpmToRs(val));
     });
+
     bpmToRpsInput.addEventListener('input', () => {
       const val = parseFloat(bpmToRpsInput.value);
-      bpmToRpsOutput.textContent = isNaN(val) ? '0' : convertBpmToRps(val);
+      bpmToRpsOutput.textContent = isNaN(val) ? '0' : round3(convertBpmToRps(val));
     });
+
     rpsToRsInput.addEventListener('input', () => {
       const val = parseFloat(rpsToRsInput.value);
-      rpsToRsOutput.textContent = isNaN(val) ? '0' : convertRpsToRs(val);
+      rpsToRsOutput.textContent = isNaN(val) ? '0' : round3(convertRpsToRs(val));
     });
-  </script>
+      </script>
 </body>
 </html>

@@ -12,3 +12,50 @@
     }
   </style>
 </head>
+<body>
+  <div>
+    <label for="bpmToRs">BPM to Rolling Sky Speed</label><br>
+    <input type="number" id="bpmToRs" placeholder="BPM" step="any">
+    <span id="bpmToRsOutput">0</span>
+  </div>
+  <div>
+    <label for="bpmToTps">BPM -> rows per second</label><br>
+    <input type="number" id="bpmToRps" placeholder="BPM" step="any">
+    <span id="bpmToRpsOutput">0</span>
+  </div>
+  <div>
+    <label for="tpsToRs">Rows per second to RS speed</label><br>
+    <input type="number" id="rpsToRs" placeholder="rows per second" step="any">
+    <span id="rpsToRsOutput">0</span>
+  </div>
+  <script>
+    const bpmToRsInput = document.getElementById('bpmToRs');
+    const bpmToRsOutput = document.getElementById('bpmToRsOutput');
+    const bpmToRpsInput = document.getElementById('bpmToTps');
+    const bpmToRpsOutput = document.getElementById('bpmToTpsOutput');
+    const RpsToRsInput = document.getElementById('tpsToRs');
+    const RpsToRsOutput = document.getElementById('tpsToRsOutput');
+    function convertBpmToRs(bpm) {
+      return (16 / 1275) * bpm - 15 / 17;
+    }
+    function convertBpmToRps(bpm) {
+      return bpm / 15;
+    }
+    function convertRpsToRs(rps) {
+      return (16 / 85) * rps - 15 / 17;
+    }
+    bpmToRsInput.addEventListener('input', () => {
+      const val = parseFloat(bpmToRsInput.value);
+      bpmToRsOutput.textContent = isNaN(val) ? '0' : convertBpmToRs(val);
+    });
+    bpmToRpsInput.addEventListener('input', () => {
+      const val = parseFloat(bpmToRpsInput.value);
+      bpmToRpsOutput.textContent = isNaN(val) ? '0' : convertBpmToTps(val);
+    });
+    rpsToRsInput.addEventListener('input', () => {
+      const val = parseFloat(rpsToRsInput.value);
+      rpsToRsOutput.textContent = isNaN(val) ? '0' : convertTpsToRs(val);
+    });
+  </script>
+</body>
+</html>

@@ -35,7 +35,6 @@
     const bpmToRpsOutput = document.getElementById('bpmToRpsOutput');
     const rpsToRsInput = document.getElementById('rpsToRs');
     const rpsToRsOutput = document.getElementById('rpsToRsOutput');
-
     function convertBpmToRs(bpm) {
       return (16 / 1275) * bpm - 15 / 17;
     }
@@ -45,7 +44,9 @@
     function convertRpsToRs(rps) {
       return (16 / 85) * rps - 15 / 17;
     }
-
+    function format3(value) {
+      return value.toFixed(3);
+    }
     bpmToRsInput.addEventListener('input', () => {
       const val = parseFloat(bpmToRsInput.value);
       bpmToRsOutput.textContent = isNaN(val) ? '0' : convertBpmToRs(val);

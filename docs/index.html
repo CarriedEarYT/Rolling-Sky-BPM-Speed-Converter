@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sen&display=swap" rel="stylesheet">
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rolling Sky Speed Converter</title>
   <style>
     body {
       font-family: 'Sen', sans-serif;
-      background: #00FF00
+      background: #00FF00;
     }
   </style>
 </head>
@@ -19,12 +19,12 @@
     <span id="bpmToRsOutput">0</span>
   </div>
   <div>
-    <label for="bpmToTps">BPM -> rows per second</label><br>
+    <label for="bpmToRps">BPM -> rows per second</label><br>
     <input type="number" id="bpmToRps" placeholder="BPM" step="any">
     <span id="bpmToRpsOutput">0</span>
   </div>
   <div>
-    <label for="tpsToRs">Rows per second to RS speed</label><br>
+    <label for="rpsToRs">Rows per second to RS speed</label><br>
     <input type="number" id="rpsToRs" placeholder="rows per second" step="any">
     <span id="rpsToRsOutput">0</span>
   </div>
@@ -33,8 +33,9 @@
     const bpmToRsOutput = document.getElementById('bpmToRsOutput');
     const bpmToRpsInput = document.getElementById('bpmToRps');
     const bpmToRpsOutput = document.getElementById('bpmToRpsOutput');
-    const RpsToRsInput = document.getElementById('rpsToRs');
-    const RpsToRsOutput = document.getElementById('rpsToRsOutput');
+    const rpsToRsInput = document.getElementById('rpsToRs');
+    const rpsToRsOutput = document.getElementById('rpsToRsOutput');
+
     function convertBpmToRs(bpm) {
       return (16 / 1275) * bpm - 15 / 17;
     }
@@ -44,17 +45,18 @@
     function convertRpsToRs(rps) {
       return (16 / 85) * rps - 15 / 17;
     }
+
     bpmToRsInput.addEventListener('input', () => {
       const val = parseFloat(bpmToRsInput.value);
       bpmToRsOutput.textContent = isNaN(val) ? '0' : convertBpmToRs(val);
     });
     bpmToRpsInput.addEventListener('input', () => {
       const val = parseFloat(bpmToRpsInput.value);
-      bpmToRpsOutput.textContent = isNaN(val) ? '0' : convertBpmToTps(val);
+      bpmToRpsOutput.textContent = isNaN(val) ? '0' : convertBpmToRps(val);
     });
     rpsToRsInput.addEventListener('input', () => {
       const val = parseFloat(rpsToRsInput.value);
-      rpsToRsOutput.textContent = isNaN(val) ? '0' : convertTpsToRs(val);
+      rpsToRsOutput.textContent = isNaN(val) ? '0' : convertRpsToRs(val);
     });
   </script>
 </body>

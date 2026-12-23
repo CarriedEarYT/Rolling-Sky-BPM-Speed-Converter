@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link href="https://fonts.googleapis.com/css2?family=Sen&display=swap" rel="stylesheet">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Sen&display=swap" rel="stylesheet">
   <title>Rolling Sky Speed Converter</title>
   <style>
     body {
@@ -35,6 +35,7 @@
     const bpmToRpsOutput = document.getElementById('bpmToRpsOutput');
     const rpsToRsInput = document.getElementById('rpsToRs');
     const rpsToRsOutput = document.getElementById('rpsToRsOutput');
+
     function convertBpmToRs(bpm) {
       return (16 / 1275) * bpm - 15 / 17;
     }
@@ -45,7 +46,8 @@
       return (16 / 85) * rps - 15 / 17;
     }
     function round3(value) {
-      return Number(value.toFixed(3)
+      const rounded = Number(value.toFixed(3));
+      return Object.is(rounded, -0) ? 0 : rounded;
     }
 
     bpmToRsInput.addEventListener('input', () => {
@@ -62,6 +64,6 @@
       const val = parseFloat(rpsToRsInput.value);
       rpsToRsOutput.textContent = isNaN(val) ? '0' : round3(convertRpsToRs(val));
     });
-      </script>
+  </script>
 </body>
 </html>
